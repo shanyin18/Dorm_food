@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>DormTurn - My Active Groups</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#42f099",
+                        "primary-dark": "#2ccb7a",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                        "slate-custom": "#618975",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem",
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(66, 240, 153, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-200">
+    <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden pb-24 max-w-md mx-auto">
+        <!-- TopAppBar -->
+        <header
+            class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-6 py-4 flex items-center justify-between transition-all border-b border-transparent dark:border-white/5">
+            <h1 class="text-slate-900 dark:text-white text-2xl font-extrabold leading-tight tracking-tight flex-1">
+                My Active Groups
+            </h1>
+            <a href="{{ url_for('select_participants') }}"
+                class="flex items-center gap-1 text-slate-900 dark:text-white bg-white dark:bg-white/10 px-4 py-2 rounded-full shadow-sm active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[20px] text-primary">add_circle</span>
+                <span class="text-sm font-bold leading-normal">New Group</span>
+            </a>
+        </header>
+
+        <!-- Main Content List -->
+        <main class="flex flex-col gap-5 px-5 pt-2">
+            {% if queues %}
+            {% for queue in queues %}
+            <!-- Queue Card -->
+            <a href="{{ url_for('queue_status') }}?participants={{ queue.key }}"
+                class="group relative flex flex-col gap-4 rounded-xl bg-white dark:bg-[#1a2c24] p-5 shadow-soft hover:shadow-lg transition-all {% if queue.candidates_left == 1 %}border-2 border-primary/50 dark:border-primary/30{% else %}border border-transparent dark:border-white/5{% endif %}">
+
+                {% if queue.candidates_left == 1 %}
+                <!-- Active Indicator Badge -->
+                <div
+                    class="absolute top-5 right-5 flex items-center gap-1.5 bg-primary/20 dark:bg-primary/10 px-3 py-1 rounded-full">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+                    </span>
+                    <span class="text-xs font-bold text-slate-900 dark:text-primary">Last One!</span>
+                </div>
+                {% endif %}
+
+                <div class="flex flex-col gap-1 pr-24">
+                    <h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Group {{ loop.index }}
+                    </h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">{{ queue.participants|join(', ')
+                        }}</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-100 dark:bg-white/10 h-2 rounded-full overflow-hidden mt-1">
+                    <div class="bg-primary h-full rounded-full" style="width: {{ queue.progress_percent }}%;"></div>
+                </div>
+
+                <div class="flex items-end justify-between mt-2">
+                    <div class="flex flex-col gap-2">
+                        <p
+                            class="{% if queue.candidates_left > 0 %}text-primary{% else %}text-slate-custom{% endif %} dark:text-primary text-sm font-bold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[18px]">sync</span>
+                            Round {{ queue.round }} • {{ queue.done_count }}/{{ queue.total }} done
+                        </p>
+                        <!-- Avatar Stack -->
+                        <div class="flex -space-x-3 overflow-hidden pt-1 pl-1">
+                            {% for name in queue.participants[:4] %}
+                            {% if name in users %}
+                            <img alt="{{ name }} Avatar"
+                                class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-[#1a2c24] object-cover"
+                                src="{{ users[name].avatar }}" />
+                            {% else %}
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-slate-200 dark:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">
+                                {{ name[0] }}
+                            </div>
+                            {% endif %}
+                            {% endfor %}
+                            {% if queue.participants|length > 4 %}
+                            <div
+                                class="flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-slate-200 dark:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">
+                                +{{ queue.participants|length - 4 }}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div
+                        class="flex items-center justify-center h-10 w-10 rounded-full bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white group-hover:bg-primary group-hover:text-white dark:group-hover:bg-primary dark:group-hover:text-[#102219] transition-colors">
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+
+            <!-- Clear All Button -->
+            <button onclick="clearAllHistory()" type="button"
+                class="w-full flex items-center justify-center gap-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 px-4 py-3 rounded-xl font-medium hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors mt-4 mb-20 relative z-10">
+                <span class="material-symbols-outlined text-[20px]">delete_forever</span>
+                清除所有历史记录
+            </button>
+            <script>
+                function clearAllHistory() {
+                    if (confirm('确定要清除所有历史记录吗？')) {
+                        fetch('/clear_all', { method: 'POST' })
+                            .then(() => window.location.reload());
+                    }
+                }
+            </script>
+            {% else %}
+            <!-- Empty State -->
+            <div class="flex flex-col items-center justify-center py-16 text-center">
+                <span
+                    class="material-symbols-outlined text-[64px] text-slate-300 dark:text-slate-600 mb-4">group_add</span>
+                <h3 class="text-slate-900 dark:text-white text-xl font-bold mb-2">No Groups Yet</h3>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">Start by creating a new group!</p>
+                <a href="{{ url_for('select_participants') }}"
+                    class="flex items-center gap-2 bg-primary text-slate-900 px-6 py-3 rounded-full font-bold shadow-lg hover:shadow-xl transition-all active:scale-95">
+                    <span class="material-symbols-outlined">add</span>
+                    Create First Group
+                </a>
+            </div>
+            {% endif %}
+        </main>
+
+        <!-- BottomNavBar -->
+        <nav
+            class="fixed bottom-0 left-0 right-0 border-t border-slate-200 dark:border-white/5 bg-white/90 dark:bg-background-dark/95 backdrop-blur-lg px-6 pb-6 pt-3 z-40">
+            <div class="flex items-center justify-between max-w-lg mx-auto">
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-primary transition-colors group"
+                    href="{{ url_for('dashboard') }}">
+                    <div
+                        class="flex h-8 w-12 items-center justify-center rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-[24px]">home</span>
+                    </div>
+                    <p class="text-xs font-bold tracking-wide">Home</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                    href="#">
+                    <div class="flex h-8 w-12 items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px]">history</span>
+                    </div>
+                    <p class="text-xs font-medium tracking-wide">History</p>
+                </a>
+                <a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                    href="#">
+                    <div class="flex h-8 w-12 items-center justify-center">
+                        <span class="material-symbols-outlined text-[24px]">settings</span>
+                    </div>
+                    <p class="text-xs font-medium tracking-wide">Settings</p>
+                </a>
+            </div>
+        </nav>
+    </div>
+</body>
+
+</html>

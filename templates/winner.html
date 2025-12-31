@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Winner Display - DormTurn</title>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#42f099",
+                        "primary-hover": "#36d686",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                        "slate-dark": "#111814",
+                        "slate-med": "#618975",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1A2C23",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(66, 240, 153, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-dark dark:text-white transition-colors duration-200">
+    <!-- App Container -->
+    <div
+        class="relative flex h-full min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden max-w-md mx-auto shadow-2xl">
+        <!-- TopAppBar -->
+        <div class="flex items-center p-4 pt-6 pb-2 justify-between z-10">
+            <a href="{{ url_for('queue_status') }}"
+                class="text-slate-dark dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined">arrow_back</span>
+            </a>
+            <h2
+                class="text-slate-dark dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+                Tonight's Turn</h2>
+            <div class="flex w-10 items-center justify-end">
+                <a href="{{ url_for('select_participants') }}"
+                    class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-transparent text-slate-dark dark:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col items-center justify-center w-full px-6 py-4">
+            <!-- Winner Profile Section -->
+            <div class="flex w-full flex-col gap-6 items-center">
+                <!-- Magnified Avatar with Glow & Badge -->
+                <div class="relative mt-4">
+                    <!-- Glow Animation Background -->
+                    <div
+                        class="absolute inset-0 rounded-full bg-primary opacity-30 blur-2xl transform scale-110 animate-pulse">
+                    </div>
+                    <!-- Avatar Border/Ring -->
+                    <div class="relative p-2 rounded-full bg-gradient-to-b from-primary to-[#8bfad1] shadow-lg">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-44 w-44 border-4 border-white dark:border-surface-dark"
+                            style="background-image: url('{{ users.get(winner, {}).get('avatar', '/static/avatars/default.jpg') }}');">
+                        </div>
+                    </div>
+                    <!-- 'You're up!' Badge -->
+                    <div class="absolute -bottom-5 left-1/2 transform -translate-x-1/2 w-max">
+                        <div
+                            class="bg-primary text-slate-dark px-6 py-2 rounded-full font-bold text-base shadow-soft border-[3px] border-white dark:border-background-dark flex items-center gap-1.5">
+                            <span>You're up!</span>
+                            <span class="material-symbols-outlined text-[20px] font-bold">celebration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Info -->
+                <div class="flex flex-col items-center justify-center mt-6 space-y-1">
+                    <h1
+                        class="text-slate-dark dark:text-white text-[28px] font-extrabold leading-tight tracking-[-0.02em] text-center">
+                        {{ winner }} 去下单！
+                    </h1>
+                    <p class="text-slate-med dark:text-slate-400 text-base font-medium leading-normal text-center">
+                        第 {{ round_num }} 轮
+                    </p>
+                </div>
+            </div>
+
+            <!-- Progress Card -->
+            <div
+                class="w-full mt-10 p-5 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-[#e8f0eb] dark:border-white/5">
+                <div class="flex flex-col gap-3">
+                    <div class="flex justify-between items-end">
+                        <p class="text-slate-dark dark:text-white text-base font-bold leading-normal">Round Progress</p>
+                        <p class="text-slate-med dark:text-primary text-sm font-semibold leading-normal">{{ completed
+                            }}/{{ total }} completed</p>
+                    </div>
+                    <!-- Custom Progress Bar -->
+                    <div class="rounded-full bg-[#dbe6e0] dark:bg-white/10 h-3 overflow-hidden">
+                        <div class="h-full rounded-full bg-primary relative overflow-hidden flex items-center"
+                            style="width: {{ (completed / total * 100)|int }}%;">
+                            <div
+                                class="absolute inset-0 w-full h-full bg-[linear-gradient(45deg,rgba(255,255,255,0.25)_25%,transparent_25%,transparent_50%,rgba(255,255,255,0.25)_50%,rgba(255,255,255,0.25)_75%,transparent_75%,transparent)] bg-[length:12px_12px]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span class="text-xs text-[#9ebdb0] font-medium">Start</span>
+                        <span class="text-xs text-[#9ebdb0] font-medium">Reset</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Footer Action -->
+        <div
+            class="w-full bg-white/80 dark:bg-background-dark/80 backdrop-blur-md p-6 pb-8 border-t border-[#f0f4f2] dark:border-white/5 z-20">
+            <form method="POST" action="{{ url_for('confirm_mission') }}">
+                <button type="submit"
+                    class="relative w-full cursor-pointer overflow-hidden rounded-full h-14 bg-primary hover:bg-primary-hover transition-all duration-300 active:scale-[0.98] text-slate-dark text-lg font-bold leading-normal tracking-[0.015em] shadow-soft">
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined filled">check_circle</span>
+                        <span class="truncate">Confirm & Complete Mission</span>
+                    </div>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

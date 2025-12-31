@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DormTurn - Who's hungry?</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#42f099",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                        "slate-dark": "#1e293b",
+                        "slate-light": "#f1f5f9", 
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-slate-900">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-background-light dark:bg-background-dark shadow-xl overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between p-4 pb-2 sticky top-0 z-10 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm">
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors group">
+<span class="material-symbols-outlined text-slate-900 dark:text-white transition-transform group-hover:-translate-x-0.5" style="font-size: 24px;">arrow_back</span>
+</button>
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Who's hungry?</h1>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col px-6 pt-4 pb-24">
+<!-- Headline Section -->
+<div class="flex flex-col items-center mb-8 text-center space-y-3">
+<h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                    Who's eating today?
+                </h2>
+<!-- Chip -->
+<div class="inline-flex items-center justify-center h-8 px-4 rounded-full bg-primary/20 dark:bg-primary/10 border border-primary/20">
+<span class="text-xs font-semibold text-emerald-800 dark:text-primary tracking-wide uppercase">3/4 Selected</span>
+</div>
+</div>
+<!-- Avatar Grid -->
+<div class="grid grid-cols-2 gap-x-4 gap-y-8 w-full">
+<!-- User A: Selected -->
+<div class="group cursor-pointer flex flex-col items-center gap-3">
+<div class="relative w-full aspect-square max-w-[140px]">
+<div class="w-full h-full rounded-full bg-center bg-cover border-[5px] border-primary shadow-sm transition-transform duration-200 group-hover:scale-[1.02] active:scale-95" data-alt="Portrait of Alex smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfvSgT3goNvpXD28Ch1K77nTy3GdYExRLNuAzVM4gFCP1jVXgCrZXapX8QB9Ravf5DhymcOHX0CbP6mitJAqnpLmShL3b6YmTNP3FIaHLworG3QR6iag_atBFtr91ruQwsUvdQ2anLEuWyGzXR0xFsqyccYaod8-DUsaS0g1qvn0cnjujM_qKpD6R7a4NRq7Tb4v1uevszDnSgaHQWQKJsuF7M1j6WaWc9a_EdoGhay_0n9VL-o6Ec0V7Jwi-1JKXdqB0GUMW2ZKs');"></div>
+<!-- Checkmark Badge -->
+<div class="absolute bottom-1 right-1 bg-primary text-slate-900 rounded-full p-1 border-4 border-background-light dark:border-background-dark flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">check</span>
+</div>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-white text-lg font-bold">Alex</p>
+<p class="text-emerald-600 dark:text-emerald-400 text-sm font-medium">Eating</p>
+</div>
+</div>
+<!-- User B: Selected -->
+<div class="group cursor-pointer flex flex-col items-center gap-3">
+<div class="relative w-full aspect-square max-w-[140px]">
+<div class="w-full h-full rounded-full bg-center bg-cover border-[5px] border-primary shadow-sm transition-transform duration-200 group-hover:scale-[1.02] active:scale-95" data-alt="Portrait of Ben looking forward" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAy66JvdJehgJ0zzX1ZsIr0Q-U3l8xVaibr3d5-7F05MGuAQf8icHvBnoVmB3-Qmdi50HXRkxaZrbRMmR9gvTyVaRzkdMhnQOhPU-0A_TFdDpGiqMH-7ntr_Vjqx5gygMYGaQhGM9Qw1Mc1qFt3l8tWKZzp__hSiI33rucTkjQ-ObP_DXWyijvYn1BMTSPhtqkZlfK1BGC2Buiq5oXisf3M7nL4TbmD8T35dwf5IsKxAzI1iaGppNm4mxNu5IMs4S1hTePLOGE4vlk');"></div>
+<!-- Checkmark Badge -->
+<div class="absolute bottom-1 right-1 bg-primary text-slate-900 rounded-full p-1 border-4 border-background-light dark:border-background-dark flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">check</span>
+</div>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-white text-lg font-bold">Ben</p>
+<p class="text-emerald-600 dark:text-emerald-400 text-sm font-medium">Eating</p>
+</div>
+</div>
+<!-- User C: Selected -->
+<div class="group cursor-pointer flex flex-col items-center gap-3">
+<div class="relative w-full aspect-square max-w-[140px]">
+<div class="w-full h-full rounded-full bg-center bg-cover border-[5px] border-primary shadow-sm transition-transform duration-200 group-hover:scale-[1.02] active:scale-95" data-alt="Portrait of Chloe smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAppVvTwrcwQIuHDKEGd6vDPpYjoBrX676w4WyIZMpt_U2rYXHeNtZVDq_WcKDGsLgeCA8FngHlIgb69jVJNzvRJFWOrmBtJoCwE0BA6_LZ89bvX-YuW8FRn182J8QNB-_RUjRn2im3XfuNgvWb1srjF0HDINLHoLnzSGDpYrjtY4Gx1Ew26a2FOD43PXO5ymcGoCIaebbMoHaoE5eg0ww7fmQkkeuyvdRpjGT1OQWO4V_Z0d4C2E4DnM2xdFUMdQFiaU7kcOfYaVY');"></div>
+<!-- Checkmark Badge -->
+<div class="absolute bottom-1 right-1 bg-primary text-slate-900 rounded-full p-1 border-4 border-background-light dark:border-background-dark flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">check</span>
+</div>
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-white text-lg font-bold">Chloe</p>
+<p class="text-emerald-600 dark:text-emerald-400 text-sm font-medium">Eating</p>
+</div>
+</div>
+<!-- User D: Unselected (Dimmed) -->
+<div class="group cursor-pointer flex flex-col items-center gap-3 opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+<div class="relative w-full aspect-square max-w-[140px]">
+<div class="w-full h-full rounded-full bg-center bg-cover border-2 border-slate-300 dark:border-slate-700 transition-transform duration-200 group-hover:scale-[1.02] active:scale-95" data-alt="Portrait of Dan looking away" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPACDUNdsuzzTi4XTadX8u8hXovI3pSTlLlVoWRmO-z1GX4CiRwGayR9j11AyrM1sadq7H8-ZNHKc82mOZ52eXVBz3-lnAXQhdcBX3emf6_sejEGE2X56V201eOe6fiIZip7QefmP0N5w3Hwv1HXgAXwWyrTZgWd3m6W9pBvVAe7dC7ew_pGy3jdHpNkC-tTrNJhra3kXzjHe4yMPNRjA-CCymaXDvVdB56ZioZUPfpuh_Fj-GJxsvFwAAbSxWSAMFwHMQimPeGCU');"></div>
+<!-- No Badge for unselected -->
+</div>
+<div class="text-center">
+<p class="text-slate-900 dark:text-white text-lg font-medium">Dan</p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Not joining</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Action -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pointer-events-none flex justify-center max-w-md mx-auto">
+<button class="pointer-events-auto w-full max-w-sm h-14 bg-primary hover:bg-[#34d985] active:bg-[#2bc478] text-slate-900 text-[17px] font-bold rounded-full shadow-lg shadow-primary/25 flex items-center justify-center gap-2 transition-all transform active:scale-[0.98]">
+<span>Check Queue Status</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DormTurn - My Active Groups</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#42f099",
+                        "primary-dark": "#2ccb7a",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102219",
+                        "slate-custom": "#618975",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "1.5rem",
+                        "xl": "2rem", 
+                        "2xl": "2.5rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 15px rgba(66, 240, 153, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden pb-24">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-6 py-4 flex items-center justify-between transition-all border-b border-transparent dark:border-white/5">
+<h1 class="text-slate-900 dark:text-white text-2xl font-extrabold leading-tight tracking-tight flex-1">
+                My Active Groups
+            </h1>
+<button class="flex items-center gap-1 text-slate-900 dark:text-white bg-white dark:bg-white/10 px-4 py-2 rounded-full shadow-sm active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px] text-primary">add_circle</span>
+<span class="text-sm font-bold leading-normal">New Group</span>
+</button>
+</header>
+<!-- Main Content List -->
+<main class="flex flex-col gap-5 px-5 pt-2">
+<!-- Card 1: Active (The Trio) -->
+<!-- Using theme primary color for active state accent -->
+<div class="group relative flex flex-col gap-4 rounded-xl bg-white dark:bg-[#1a2c24] p-5 shadow-soft hover:shadow-lg transition-all border-2 border-primary/50 dark:border-primary/30">
+<!-- Active Indicator Badge -->
+<div class="absolute top-5 right-5 flex items-center gap-1.5 bg-primary/20 dark:bg-primary/10 px-3 py-1 rounded-full">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<span class="text-xs font-bold text-slate-900 dark:text-primary">Your Turn</span>
+</div>
+<div class="flex flex-col gap-1 pr-24">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">The Trio</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Alex, Ben, Charlie</p>
+</div>
+<!-- Progress Bar for 'Round 2' -->
+<div class="w-full bg-slate-100 dark:bg-white/10 h-2 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-2/3 rounded-full"></div>
+</div>
+<div class="flex items-end justify-between mt-2">
+<div class="flex flex-col gap-2">
+<p class="text-primary dark:text-primary text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+                            Round 2 • 1 candidate left
+                        </p>
+<!-- Avatar Stack -->
+<div class="flex -space-x-3 overflow-hidden pt-1 pl-1">
+<img alt="Alex Avatar" class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-[#1a2c24] object-cover" data-alt="Portrait of a young woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUjURqsryp_IzpK7CH32fuetYwoeVA-A62OLI2YUE_osEMH2S60YNVVnnnqg5vs3nVk2l-bdwAIR61ISYGrCYFQplfGhKZMiIg23v17H2rPHxRxbzzY-t3iVO-RGhgPoRYOg5Xd9Cy0nTMBExgR2fkPLR7igTw-48NExHjOaULRLgiuO_5tFVe5ZCEb9_YW96zoAs_RbJTMa22yCYeuKvEDY0Heywzb2pfE3KBDsX3TFA7Lzan7_0dfnXeFOS9ciVxvM3LskB8kI8"/>
+<img alt="Ben Avatar" class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-[#1a2c24] object-cover" data-alt="Portrait of a man looking to the side" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfubIUFkaviut4wRF8lYp4RPDNC_j0xRXgEcFunUMy7AYeMioqwptVOMaeUylsZa03bQfpq-a6qwYiQ4bKrI2mSocLhXLex6MavCjskuXQdIfKGDJ241R-6KbRYNB6-lxewmwSEjUSIDSdzmX0q6fpcPAZPPtKwN-cdK1C8YNPaIHnXisTdSnpjvhn5LWyd-T5LMtPmcapVYwOemEvIEUiK6Sb0q1TH03pVvvdA_21aodugczdTAogtZcyh1NGG3eRWC_U938lIZQ"/>
+<div class="flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-slate-200 dark:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300" data-alt="Initials placeholder for Charlie">
+                                C
+                            </div>
+</div>
+</div>
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white hover:bg-primary hover:text-white dark:hover:bg-primary dark:hover:text-[#102219] transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Neutral (Full House) -->
+<div class="group relative flex flex-col gap-4 rounded-xl bg-white dark:bg-[#1a2c24] p-5 shadow-soft border border-transparent dark:border-white/5">
+<div class="flex flex-col gap-1 pr-10">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Full House</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Alex, Ben, C, D</p>
+</div>
+<!-- Progress Bar (Empty/Start) -->
+<div class="w-full bg-slate-100 dark:bg-white/10 h-2 rounded-full overflow-hidden mt-1">
+<div class="bg-slate-300 dark:bg-slate-600 h-full w-[5%] rounded-full"></div>
+</div>
+<div class="flex items-end justify-between mt-2">
+<div class="flex flex-col gap-2">
+<p class="text-slate-custom dark:text-slate-400 text-sm font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">restart_alt</span>
+                            Round 1 • New Start
+                        </p>
+<!-- Avatar Stack -->
+<div class="flex -space-x-3 overflow-hidden pt-1 pl-1">
+<img alt="Alex Avatar" class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-[#1a2c24] object-cover" data-alt="Portrait of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6MlB02aANd7kbdHY7FsY_nx4dzHdHKJs0EeY5BwfEDHI5C5_bwwGqiR7IGo0BwIdwEgGwbMvUEzyXhRZcY9EKiiyxW75foNhwzAnf_PvndDwFfvNIQLd3upYBo0YaStH4hICt2PA7-ZK2PwG304x7A-XQxAdoTjvwS3S3XOlQ3j4uhT4Lan0ib8QmmRIbQ8lT-ft2r3MmEFVWmFl963S9IAFOrWMR8hDHsSi62Mdhl_LksIHmKo_3ddVV4BzSnyN3wwJ1tOHkOec"/>
+<img alt="Ben Avatar" class="inline-block h-10 w-10 rounded-full ring-2 ring-white dark:ring-[#1a2c24] object-cover" data-alt="Portrait of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX_-YXADr_gj0ZxgGgTpmWZrBolwMhKxWV4OiKSDZznvT2oTIrASb7XVppDtfLbATLvMx8V_nJC0GLU0kZmJt7DxvaWLCJ0IufCVd6HMVgWNJghwJZ3Za0N4DwAQspo2FnbVJDTUGdYlLc6kBXC2ApHQIhRWO-sr8zj-Hih8gB_Ivfw7K8BBq_d8gb2Qt5cKd2BuNLXxqe_ZaXYaPec_-n_SZpEee3R1IpYbXCcJhujB6ae_gHzm2Laapk7zKgXHhoSlmZv1bq4Ug"/>
+<div class="flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-pink-100 dark:bg-pink-900/30 text-xs font-bold text-pink-600 dark:text-pink-300" data-alt="Initials placeholder for C">
+                                C
+                            </div>
+<div class="flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-blue-100 dark:bg-blue-900/30 text-xs font-bold text-blue-600 dark:text-blue-300" data-alt="Initials placeholder for D">
+                                D
+                            </div>
+</div>
+</div>
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white hover:bg-slate-200 dark:hover:bg-white/20 transition-colors">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Inactive/Past Group (Optional Visual Filler) -->
+<div class="group relative flex flex-col gap-4 rounded-xl bg-white/60 dark:bg-[#1a2c24]/60 p-5 border border-dashed border-slate-200 dark:border-white/10">
+<div class="flex items-center justify-between opacity-60">
+<div class="flex flex-col gap-1">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">Weekend Squad</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Finished 2 days ago</p>
+</div>
+<span class="bg-slate-100 dark:bg-white/5 px-3 py-1 rounded-full text-xs font-bold text-slate-500">Archived</span>
+</div>
+<div class="flex -space-x-3 overflow-hidden opacity-50 pt-1 pl-1">
+<div class="flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300">A</div>
+<div class="flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300">B</div>
+<div class="flex h-8 w-8 items-center justify-center rounded-full ring-2 ring-white dark:ring-[#1a2c24] bg-slate-200 dark:bg-slate-700 text-[10px] font-bold text-slate-600 dark:text-slate-300">C</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 border-t border-slate-200 dark:border-white/5 bg-white/90 dark:bg-background-dark/95 backdrop-blur-lg px-6 pb-6 pt-3 z-40">
+<div class="flex items-center justify-between max-w-lg mx-auto">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-primary transition-colors group" href="#">
+<div class="flex h-8 w-12 items-center justify-center rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[24px] font-variation-settings-'FILL'1">home</span>
+</div>
+<p class="text-xs font-bold tracking-wide">Home</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">
+<div class="flex h-8 w-12 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">history</span>
+</div>
+<p class="text-xs font-medium tracking-wide">History</p>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 rounded-xl text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 transition-colors" href="#">
+<div class="flex h-8 w-12 items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+</div>
+<p class="text-xs font-medium tracking-wide">Settings</p>
+</a>
+</div>
+</nav>
+</div>
+</body></html>
